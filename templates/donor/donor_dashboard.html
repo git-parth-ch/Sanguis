@@ -1,0 +1,64 @@
+{% extends 'donor/donorbase.html' %}
+{% block page_title %}Donor Dashboard{% endblock %}
+{% block content %}
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-label">Total Requests Made</div>
+    <div class="stat-value blue">{{ requestmade }}</div>
+    <div class="stat-sub"><span class="stat-dot" style="background:var(--blue);"></span> All time</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Pending Requests</div>
+    <div class="stat-value amber">{{ requestpending }}</div>
+    <div class="stat-sub"><span class="stat-dot" style="background:var(--amber);"></span> Awaiting review</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Approved Requests</div>
+    <div class="stat-value green">{{ requestapproved }}</div>
+    <div class="stat-sub"><span class="stat-dot" style="background:var(--green);"></span> Fulfilled</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Rejected Requests</div>
+    <div class="stat-value red">{{ requestrejected }}</div>
+    <div class="stat-sub"><span class="stat-dot" style="background:var(--red);"></span> Declined</div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="s-card">
+    <div class="s-card-title">Quick Actions</div>
+    <div class="s-card-sub" style="margin-bottom: 16px;">What would you like to do?</div>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <a href="/donor/donate-blood" class="btn-s btn-primary" style="justify-content: center;">
+        <i class="fas fa-tint"></i> Donate Blood
+      </a>
+      <a href="/donor/make-request" class="btn-s btn-secondary" style="justify-content: center;">
+        <i class="fas fa-paper-plane"></i> Make Blood Request
+      </a>
+      <a href="/donor/donation-history" class="btn-s btn-secondary" style="justify-content: center;">
+        <i class="fas fa-history"></i> View Donation History
+      </a>
+    </div>
+  </div>
+  <div class="s-card">
+    <div class="s-card-title">Account Info</div>
+    <div class="s-card-sub" style="margin-bottom: 16px;">Your profile details</div>
+    <div style="display: flex; flex-direction: column; gap: 10px; font-size: 12px;">
+      <div style="display: flex; justify-content: space-between;">
+        <span style="color: var(--text-muted);">Name</span>
+        <span style="font-weight: 500;">{{ request.user.get_full_name }}</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; border-top: 1px solid var(--border-default); padding-top: 10px;">
+        <span style="color: var(--text-muted);">Username</span>
+        <span style="font-weight: 500;">{{ request.user.username }}</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; border-top: 1px solid var(--border-default); padding-top: 10px;">
+        <span style="color: var(--text-muted);">Role</span>
+        <span class="status-pill pill-green">Donor</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

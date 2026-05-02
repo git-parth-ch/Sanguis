@@ -1,0 +1,28 @@
+{% extends 'donor/donorbase.html' %}
+{% block page_title %}Book Appointment{% endblock %}
+{% block content %}
+<div class="s-card" style="max-width: 500px; margin: 0 auto;">
+    <div class="s-card-title">Schedule a Donation</div>
+    <div class="s-card-sub" style="margin-bottom: 24px;">Choose a convenient time to visit the blood bank</div>
+
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+            <label class="form-label">Preferred Date</label>
+            <input type="date" name="date" class="form-input" required min="{{ today|date:'Y-m-d' }}">
+        </div>
+        <div class="form-group">
+            <label class="form-label">Preferred Time</label>
+            <input type="time" name="time" class="form-input" required>
+        </div>
+        
+        <div style="background: var(--blue-subtle); padding: 12px; border-radius: 8px; margin-bottom: 20px; font-size: 13px; color: var(--blue);">
+            <i class="fas fa-info-circle"></i> Please ensure you have eaten a light meal and are well-hydrated before your appointment.
+        </div>
+
+        <button type="submit" class="btn-s btn-primary" style="width: 100%;">
+            Confirm Appointment
+        </button>
+    </form>
+</div>
+{% endblock %}

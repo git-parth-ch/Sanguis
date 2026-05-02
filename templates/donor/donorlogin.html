@@ -1,0 +1,48 @@
+{%load static%}
+{% load widget_tweaks %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donor Login — Sanguis</title>
+  <link rel="stylesheet" href="{% static 'css/sanguis.css' %}">
+</head>
+<body>
+<div class="login-page">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="login-logo-title">Sanguis</div>
+    </div>
+    <div class="login-logo-sub">Donor Login</div>
+    <div class="login-divider"></div>
+
+    <form method="POST">
+      {% csrf_token %}
+      <div class="form-group">
+        <label class="form-label">Username</label>
+        {% render_field form.username class="form-input" placeholder="Enter username" %}
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        {% render_field form.password class="form-input" placeholder="Enter password" %}
+      </div>
+      <button class="btn-s btn-primary btn-full" type="submit">Sign in</button>
+    </form>
+
+    <div class="login-footer">
+      Don't have an account? <a href="/donor/donorsignup">Register as donor</a>
+    </div>
+    <div class="login-footer" style="margin-top: 8px;">
+      <a href="/">&larr; Back to home</a>
+    </div>
+  </div>
+</div>
+<script>
+(function() {
+  const saved = localStorage.getItem('sanguis-theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+})();
+</script>
+</body>
+</html>

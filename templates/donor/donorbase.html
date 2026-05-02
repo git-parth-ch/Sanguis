@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Donor{% endblock %} — Sanguis</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.css">
+  <link rel="stylesheet" href="{% static 'css/sanguis.css' %}">
+</head>
+<body>
+<div class="app-shell">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-title">Sanguis</div>
+      <div class="logo-sub">Sanguis Blood Bank</div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Overview</div>
+      <ul class="sidebar-nav">
+        <li><a href="/"><span class="nav-dot dot-blue"></span><span>Home</span></a></li>
+        <li><a href="/donor/donor-dashboard" class="{% if request.resolver_match.url_name == 'donor-dashboard' %}active{% endif %}">
+          <span class="nav-dot dot-blue"></span><span>Dashboard</span></a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Actions</div>
+      <ul class="sidebar-nav">
+        <li><a href="/donor/donate-blood" class="{% if request.resolver_match.url_name == 'donate-blood' %}active{% endif %}">
+          <span class="nav-dot dot-red"></span><span>Donate Blood</span></a></li>
+        <li><a href="/donor/donation-history" class="{% if request.resolver_match.url_name == 'donation-history' %}active{% endif %}">
+          <span class="nav-dot dot-slate"></span><span>Donation History</span></a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Scheduling</div>
+      <ul class="sidebar-nav">
+        <li><a href="/donor/book-appointment" class="{% if request.resolver_match.url_name == 'book-appointment' %}active{% endif %}">
+          <span class="nav-dot dot-blue"></span><span>Book Slot</span></a></li>
+        <li><a href="/donor/certificates" class="{% if request.resolver_match.url_name == 'certificates' %}active{% endif %}">
+          <span class="nav-dot dot-green"></span><span>My Certificates</span></a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-avatar">
+        {% if request.user.first_name %}{{ request.user.first_name|first }}{% else %}D{% endif %}
+      </div>
+      <div>
+        <div class="sidebar-user-name">{{ request.user.get_full_name|default:"Donor" }}</div>
+        <div class="sidebar-user-role">Donor</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <div class="topbar-title">{% block page_title %}Dashboard{% endblock %}</div>
+      <div class="topbar-actions">
+        <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">
+          <i class="fas fa-moon"></i>
+        </button>
+        {% block topbar_actions %}{% endblock %}
+        <a href="/logout" class="btn-s btn-secondary">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+      </div>
+    </header>
+
+    {% block alert %}{% endblock %}
+
+    <div class="page-content">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+</div>
+
+<script>
+function toggleTheme() {
+  const html = document.documentElement;
+  const current = html.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('sanguis-theme', next);
+}
+(function() {
+  const saved = localStorage.getItem('sanguis-theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+})();
+</script>
+</body>
+</html>

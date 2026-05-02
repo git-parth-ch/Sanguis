@@ -1,0 +1,60 @@
+============================================================
+SANGUIS BLOOD BANK — PROJECT FEATURES
+============================================================
+
+1. CORE SYSTEM ARCHITECTURE
+------------------------------------------------------------
+* Role-Based Access Control (Admin, Donor, Patient)
+* Custom Authentication System
+* Responsive Multi-Role Sidebar/Topbar Navigation
+* MySQL Backend with Normalized 3NF/BCNF Schema
+* ACID Compliant Transactions using django.db.transaction.atomic()
+* Row-Level Locking with select_for_update()
+
+2. CLINICAL INTELLIGENCE
+------------------------------------------------------------
+* Blood Compatibility Matrix: Automated fulfillment using compatible groups 
+  (e.g., A+ can be fulfilled by A+, A-, O+, O-)
+* Individual Unit Expiry Tracking: Tracks 35-day shelf life for every blood unit
+* Blood Stock Management: Real-time inventory tracking by group (ml)
+* Critical Stock Level Alerts: Automated triggers for low inventory
+
+3. ADMIN & DBMS ADVANCED FEATURES
+------------------------------------------------------------
+* Stored Procedures: sp_blood_inventory_report, sp_donor_stats
+* SQL Views: Aggregated reporting for Dashboard and Blood Status
+* Database Triggers: Automated alerts and stock validation
+* System Audit Logging: Complete trail of stock changes, logins, and approvals
+* Administrative CSV Reporting: Exportable blood stock and audit history
+* Emergency SOS Broadcast: Admin-triggered alerts for critical shortages
+
+4. DONOR FEATURES
+------------------------------------------------------------
+* Donation Scheduling (Appointments): Book slots for blood donation
+* Digital Donation Certificates: Achievement records for donors (printable)
+* Donation History: Detailed record of all past and pending donations
+* Blood Request System: Donors can request blood for family/friends
+* Profile Management: Personal info and blood group tracking
+
+5. PATIENT FEATURES
+------------------------------------------------------------
+* Blood Request Portal: Formal requests for specific units and reasons
+* Request Tracking: Real-time status updates (Pending, Approved, Rejected)
+* Medical Profile: Tracking age, disease, and assigned doctor
+
+6. MODERN UI/UX FEATURES (LINEAR-STYLE)
+------------------------------------------------------------
+* Clinical Modern Aesthetic: High-contrast, clean surface design
+* Dark Mode Support: Seamless theme toggling with persistent storage
+* Interactive Analytics: Real-time charts for stock levels (Chart.js)
+* Dynamic Status Pills: Color-coded indicators for requests and stock
+* Glassmorphism Components: Subtle modern visual effects
+
+7. DATA & SECURITY (IMPLEMENTED LOGIC)
+------------------------------------------------------------
+* Transaction Atomicity: Prevents race conditions during stock deductions
+* Input Validation: Strict validation for blood units and donor eligibility
+* Mock Data Seeder: Automated script to populate the entire environment
+============================================================
+Generated: 2026-04-20
+Project: Sanguis Blood Bank

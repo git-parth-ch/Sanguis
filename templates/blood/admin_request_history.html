@@ -1,0 +1,58 @@
+{% extends 'blood/adminbase.html' %}
+{% load static %}
+{% block page_title %}Request History{% endblock %}
+{% block content %}
+
+<div class="table-container">
+  <div class="table-header">
+    <div class="table-title">Request History</div>
+    <div style="font-size: 11px; color: var(--text-muted);">{{ requests|length }} records</div>
+  </div>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Patient Name</th>
+        <th>Age</th>
+        <th>Reason</th>
+        <th>Blood Group</th>
+        <th>Unit (ml)</th>
+        <th>Date</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in requests %}
+      <tr>
+        <td class="col-name">{{ t.patient_name }}</td>
+        <td>{{ t.patient_age }}</td>
+        <td>{{ t.reason }}</td>
+        <td><span class="blood-tag" data-group="{{ t.bloodgroup }}">{{ t.bloodgroup }}</span></td>
+        <td>{{ t.unit }}</td>
+        <td style="color: var(--text-secondary);">{{ t.date }}</td>
+        <td>
+          {% if t.status == 'Approved' %}
+            <span class="status-pill pill-green">Approved</span>
+          {% elif t.status == 'Rejected' %}
+            <span class="status-pill pill-red">Rejected</span>
+          {% else %}
+            <span class="status-pill pill-amber">Pending</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="7">
+        <div class="empty-state">
+          <div class="empty-state-icon"><i class="fas fa-history"></i></div>
+          <div class="empty-state-title">No request history</div>
+          <div class="empty-state-sub">Processed requests will appear here.</div>
+        </div>
+      </td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div class="table-footer">
+    <span>Showing {{ requests|length }} records</span>
+  </div>
+</div>
+
+{% endblock %}

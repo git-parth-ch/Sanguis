@@ -1,0 +1,30 @@
+# Django
+*.log
+*.pot
+*.pyc
+__pycache__/
+db.sqlite3
+media/
+.env
+
+# Virtual Environments
+venv/
+env/
+.venv/
+
+# IDEs
+.idea/
+.vscode/
+
+# Flutter (from app folder)
+app/build/
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/.pub-cache/
+app/.pub/
+app/ios/Pods/
+app/ios/.symlinks/
+app/ios/Flutter/Flutter.framework
+app/ios/Flutter/Flutter.podspec
+app/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java

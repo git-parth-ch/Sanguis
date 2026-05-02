@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sanguis Blood Bank</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.css">
+  <link rel="stylesheet" href="{% static 'css/sanguis.css' %}">
+</head>
+<body>
+<div class="login-page">
+  <div style="width: 440px; max-width: 100%; margin: 0 auto; display: flex; flex-direction: column; align-items: center;">
+
+    <!-- Logo Card -->
+    <div class="login-card" style="margin-bottom: 16px; text-align: center; width: 100%;">
+      <div class="login-logo">
+        <div class="login-logo-title">Sanguis</div>
+      </div>
+      <div class="login-logo-sub" style="margin-bottom: 0;">Sanguis Blood Bank</div>
+    </div>
+
+    <!-- Role Selection -->
+    <div class="login-card" style="width: 100%; text-align: center;">
+      <h3 style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">Welcome back</h3>
+      <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 24px;">Select your role to sign in</p>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;">
+        <a href="/adminlogin" class="s-card" style="text-align: center; text-decoration: none; padding: 20px 12px; transition: border-color 100ms;">
+          <div style="width: 40px; height: 40px; border-radius: 10px; background: var(--blue-bg); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+            <i class="fas fa-user-shield" style="color: var(--blue); font-size: 16px;"></i>
+          </div>
+          <div style="font-size: 12px; font-weight: 600; color: var(--text-primary);">Admin</div>
+          <div style="font-size: 10px; color: var(--text-muted); margin-top: 2px;">Manager access</div>
+        </a>
+
+        <a href="/donor/donorlogin" class="s-card" style="text-align: center; text-decoration: none; padding: 20px 12px; transition: border-color 100ms;">
+          <div style="width: 40px; height: 40px; border-radius: 10px; background: var(--green-bg); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+            <i class="fas fa-hand-holding-heart" style="color: var(--green); font-size: 16px;"></i>
+          </div>
+          <div style="font-size: 12px; font-weight: 600; color: var(--text-primary);">Donor</div>
+          <div style="font-size: 10px; color: var(--text-muted); margin-top: 2px;">Donate blood</div>
+        </a>
+
+        <a href="/patient/patientlogin" class="s-card" style="text-align: center; text-decoration: none; padding: 20px 12px; transition: border-color 100ms;">
+          <div style="width: 40px; height: 40px; border-radius: 10px; background: var(--purple-bg); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+            <i class="fas fa-procedures" style="color: var(--purple); font-size: 16px;"></i>
+          </div>
+          <div style="font-size: 12px; font-weight: 600; color: var(--text-primary);">Patient</div>
+          <div style="font-size: 10px; color: var(--text-muted); margin-top: 2px;">Request blood</div>
+        </a>
+      </div>
+    </div>
+
+    <p style="text-align: center; font-size: 11px; color: var(--text-muted); margin-top: 16px;">
+      Sanguis &copy; 2026 &middot; Sanguis Blood Bank
+    </p>
+  </div>
+</div>
+
+<script>
+(function() {
+  const saved = localStorage.getItem('sanguis-theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+})();
+</script>
+</body>
+</html>

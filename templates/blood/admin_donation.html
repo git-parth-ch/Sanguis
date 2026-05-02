@@ -1,0 +1,69 @@
+{% extends 'blood/adminbase.html' %}
+{% load static %}
+{% block page_title %}Donations{% endblock %}
+{% block content %}
+
+<div class="table-container">
+  <div class="table-header">
+    <div class="table-title">Blood Donation Details</div>
+    <div style="font-size: 11px; color: var(--text-muted);">{{ donations|length }} records</div>
+  </div>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Donor</th>
+        <th>Disease</th>
+        <th>Age</th>
+        <th>Blood Group</th>
+        <th>Unit (ml)</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th style="text-align: right;">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in donations %}
+      <tr>
+        <td class="col-name">{{ t.donor }}</td>
+        <td>{{ t.disease }}</td>
+        <td>{{ t.age }}</td>
+        <td><span class="blood-tag" data-group="{{ t.bloodgroup }}">{{ t.bloodgroup }}</span></td>
+        <td>{{ t.unit }}</td>
+        <td style="color: var(--text-secondary);">{{ t.date }}</td>
+        <td>
+          {% if t.status == 'Approved' %}
+            <span class="status-pill pill-green">Approved</span>
+          {% elif t.status == 'Rejected' %}
+            <span class="status-pill pill-red">Rejected</span>
+          {% else %}
+            <span class="status-pill pill-amber">Pending</span>
+          {% endif %}
+        </td>
+        <td style="text-align: right;">
+          {% if t.status == 'Pending' %}
+            <a href="{% url 'approve-donation' t.id %}" class="btn-s btn-primary" style="font-size: 11px; padding: 4px 10px;">Approve</a>
+            <a href="{% url 'reject-donation' t.id %}" class="btn-s btn-danger" style="font-size: 11px; padding: 4px 10px;">Reject</a>
+          {% elif t.status == 'Approved' %}
+            <span style="font-size: 11px; color: var(--green);">{{ t.unit }} units added</span>
+          {% else %}
+            <span style="font-size: 11px; color: var(--text-muted);">0 units added</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="8">
+        <div class="empty-state">
+          <div class="empty-state-icon"><i class="fas fa-tint"></i></div>
+          <div class="empty-state-title">No donations yet</div>
+          <div class="empty-state-sub">Donation records will appear here.</div>
+        </div>
+      </td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div class="table-footer">
+    <span>Showing {{ donations|length }} donations</span>
+  </div>
+</div>
+
+{% endblock %}

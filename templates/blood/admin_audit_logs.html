@@ -1,0 +1,48 @@
+{% extends 'blood/adminbase.html' %}
+{% block page_title %}Audit Logs{% endblock %}
+{% block content %}
+<div class="table-container">
+  <div class="table-header">
+    <div class="table-title">System Activity Trail</div>
+    <div style="font-size: 11px; color: var(--text-muted);">{{ logs|length }} total logs</div>
+  </div>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Timestamp</th>
+        <th>User</th>
+        <th>Action</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for log in logs %}
+      <tr>
+        <td style="white-space: nowrap; font-size: 11px; color: var(--text-muted);">{{ log.timestamp|date:"M d, Y H:i" }}</td>
+        <td>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div class="sidebar-avatar" style="width: 24px; height: 24px; font-size: 10px; background: var(--bg-subtle); color: var(--text-primary); border: 1px solid var(--border-default);">{{ log.action_by.username|first|upper }}</div>
+            <span style="font-weight: 500;">{{ log.action_by.username|default:"System" }}</span>
+          </div>
+        </td>
+        <td><span class="status-pill pill-blue">{{ log.action_type }}</span></td>
+        <td style="font-size: 12px; color: var(--text-secondary);">{{ log.description }}</td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="4">
+          <div class="empty-state">
+            <div class="empty-state-icon"><i class="fas fa-history"></i></div>
+            <div class="empty-state-title">No activity logs</div>
+            <div class="empty-state-sub">Tracking will begin once stock or user actions are taken.</div>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div class="table-footer">
+    <span>Last updated: {% now "H:i" %}</span>
+  </div>
+</div>
+{% endblock %}

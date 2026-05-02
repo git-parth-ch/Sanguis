@@ -1,0 +1,120 @@
+{% extends 'blood/adminbase.html' %}
+{% load widget_tweaks %}
+{% block page_title %}Blood Stock{% endblock %}
+{% block content %}
+
+<!-- Inventory Grid -->
+<div class="stat-grid" style="margin-bottom: 24px;">
+  <div class="stat-card">
+    <div style="display: flex; align-items: center; justify-content: space-between;">
+      <span class="blood-tag" data-group="A+" style="font-size: 12px; padding: 4px 12px;">A+</span>
+      <span class="stat-value" style="font-size: 20px;">{{ A1.unit }}<span style="font-size: 10px; font-weight: 400; color: var(--text-muted); margin-left: 2px;">ml</span></span>
+    </div>
+    <div class="inv-bar-track" style="margin-top: 12px; height: 6px;">
+      <div class="inv-bar-fill {% if A1.unit > 200 %}fill-blue{% elif A1.unit > 0 %}fill-amber{% else %}fill-red{% endif %}" style="width: {% widthratio A1.unit 1000 100 %}%;"></div>
+    </div>
+    <div class="stat-sub" style="margin-top: 8px;"><span class="stat-dot" style="background: {% if A1.unit > 200 %}var(--green){% elif A1.unit > 0 %}var(--amber){% else %}var(--red){% endif %};"></span> {% if A1.unit > 200 %}Healthy{% elif A1.unit > 0 %}Low{% else %}Critical{% endif %}</div>
+  </div>
+  <div class="stat-card">
+    <div style="display: flex; align-items: center; justify-content: space-between;">
+      <span class="blood-tag" data-group="B+" style="font-size: 12px; padding: 4px 12px;">B+</span>
+      <span class="stat-value" style="font-size: 20px;">{{ B1.unit }}<span style="font-size: 10px; font-weight: 400; color: var(--text-muted); margin-left: 2px;">ml</span></span>
+    </div>
+    <div class="inv-bar-track" style="margin-top: 12px; height: 6px;">
+      <div class="inv-bar-fill {% if B1.unit > 200 %}fill-blue{% elif B1.unit > 0 %}fill-amber{% else %}fill-red{% endif %}" style="width: {% if B1.unit > 1000 %}100{% else %}{{ B1.unit|add:"0"|divisibleby:10 }}{% endif %}%;"></div>
+    </div>
+    <div class="stat-sub" style="margin-top: 8px;"><span class="stat-dot" style="background: {% if B1.unit > 200 %}var(--green){% elif B1.unit > 0 %}var(--amber){% else %}var(--red){% endif %};"></span> {% if B1.unit > 200 %}Healthy{% elif B1.unit > 0 %}Low{% else %}Critical{% endif %}</div>
+  </div>
+  <div class="stat-card">
+    <div style="display: flex; align-items: center; justify-content: space-between;">
+      <span class="blood-tag" data-group="O+" style="font-size: 12px; padding: 4px 12px;">O+</span>
+      <span class="stat-value" style="font-size: 20px;">{{ O1.unit }}<span style="font-size: 10px; font-weight: 400; color: var(--text-muted); margin-left: 2px;">ml</span></span>
+    </div>
+    <div class="inv-bar-track" style="margin-top: 12px; height: 6px;">
+      <div class="inv-bar-fill {% if O1.unit > 200 %}fill-blue{% elif O1.unit > 0 %}fill-amber{% else %}fill-red{% endif %}" style="width: {% if O1.unit > 1000 %}100{% else %}{{ O1.unit|add:"0"|divisibleby:10 }}{% endif %}%;"></div>
+    </div>
+    <div class="stat-sub" style="margin-top: 8px;"><span class="stat-dot" style="background: {% if O1.unit > 200 %}var(--green){% elif O1.unit > 0 %}var(--amber){% else %}var(--red){% endif %};"></span> {% if O1.unit > 200 %}Healthy{% elif O1.unit > 0 %}Low{% else %}Critical{% endif %}</div>
+  </div>
+  <div class="stat-card">
+    <div style="display: flex; align-items: center; justify-content: space-between;">
+      <span class="blood-tag" data-group="AB+" style="font-size: 12px; padding: 4px 12px;">AB+</span>
+      <span class="stat-value" style="font-size: 20px;">{{ AB1.unit }}<span style="font-size: 10px; font-weight: 400; color: var(--text-muted); margin-left: 2px;">ml</span></span>
+    </div>
+    <div class="inv-bar-track" style="margin-top: 12px; height: 6px;">
+      <div class="inv-bar-fill {% if AB1.unit > 200 %}fill-blue{% elif AB1.unit > 0 %}fill-amber{% else %}fill-red{% endif %}" style="width: {% if AB1.unit > 1000 %}100{% else %}{{ AB1.unit|add:"0"|divisibleby:10 }}{% endif %}%;"></div>
+    </div>
+    <div class="stat-sub" style="margin-top: 8px;"><span class="stat-dot" style="background: {% if AB1.unit > 200 %}var(--green){% elif AB1.unit > 0 %}var(--amber){% else %}var(--red){% endif %};"></span> {% if AB1.unit > 200 %}Healthy{% elif AB1.unit > 0 %}Low{% else %}Critical{% endif %}</div>
+  </div>
+</div>
+
+<div class="stat-grid" style="margin-bottom: 24px;">
+  <div class="stat-card">
+    <div style="display: flex; align-items: center; justify-content: space-between;">
+      <span class="blood-tag" data-group="A-" style="font-size: 12px; padding: 4px 12px;">A-</span>
+      <span class="stat-value" style="font-size: 20px;">{{ A2.unit }}<span style="font-size: 10px; font-weight: 400; color: var(--text-muted); margin-left: 2px;">ml</span></span>
+    </div>
+    <div class="inv-bar-track" style="margin-top: 12px; height: 6px;">
+      <div class="inv-bar-fill {% if A2.unit > 200 %}fill-blue{% elif A2.unit > 0 %}fill-amber{% else %}fill-red{% endif %}" style="width: {% if A2.unit > 1000 %}100{% else %}{{ A2.unit|add:"0"|divisibleby:10 }}{% endif %}%;"></div>
+    </div>
+    <div class="stat-sub" style="margin-top: 8px;"><span class="stat-dot" style="background: {% if A2.unit > 200 %}var(--green){% elif A2.unit > 0 %}var(--amber){% else %}var(--red){% endif %};"></span> {% if A2.unit > 200 %}Healthy{% elif A2.unit > 0 %}Low{% else %}Critical{% endif %}</div>
+  </div>
+  <div class="stat-card">
+    <div style="display: flex; align-items: center; justify-content: space-between;">
+      <span class="blood-tag" data-group="B-" style="font-size: 12px; padding: 4px 12px;">B-</span>
+      <span class="stat-value" style="font-size: 20px;">{{ B2.unit }}<span style="font-size: 10px; font-weight: 400; color: var(--text-muted); margin-left: 2px;">ml</span></span>
+    </div>
+    <div class="inv-bar-track" style="margin-top: 12px; height: 6px;">
+      <div class="inv-bar-fill {% if B2.unit > 200 %}fill-blue{% elif B2.unit > 0 %}fill-amber{% else %}fill-red{% endif %}" style="width: {% if B2.unit > 1000 %}100{% else %}{{ B2.unit|add:"0"|divisibleby:10 }}{% endif %}%;"></div>
+    </div>
+    <div class="stat-sub" style="margin-top: 8px;"><span class="stat-dot" style="background: {% if B2.unit > 200 %}var(--green){% elif B2.unit > 0 %}var(--amber){% else %}var(--red){% endif %};"></span> {% if B2.unit > 200 %}Healthy{% elif B2.unit > 0 %}Low{% else %}Critical{% endif %}</div>
+  </div>
+  <div class="stat-card">
+    <div style="display: flex; align-items: center; justify-content: space-between;">
+      <span class="blood-tag" data-group="O-" style="font-size: 12px; padding: 4px 12px;">O-</span>
+      <span class="stat-value" style="font-size: 20px;">{{ O2.unit }}<span style="font-size: 10px; font-weight: 400; color: var(--text-muted); margin-left: 2px;">ml</span></span>
+    </div>
+    <div class="inv-bar-track" style="margin-top: 12px; height: 6px;">
+      <div class="inv-bar-fill {% if O2.unit > 200 %}fill-blue{% elif O2.unit > 0 %}fill-amber{% else %}fill-red{% endif %}" style="width: {% if O2.unit > 1000 %}100{% else %}{{ O2.unit|add:"0"|divisibleby:10 }}{% endif %}%;"></div>
+    </div>
+    <div class="stat-sub" style="margin-top: 8px;"><span class="stat-dot" style="background: {% if O2.unit > 200 %}var(--green){% elif O2.unit > 0 %}var(--amber){% else %}var(--red){% endif %};"></span> {% if O2.unit > 200 %}Healthy{% elif O2.unit > 0 %}Low{% else %}Critical{% endif %}</div>
+  </div>
+  <div class="stat-card">
+    <div style="display: flex; align-items: center; justify-content: space-between;">
+      <span class="blood-tag" data-group="AB-" style="font-size: 12px; padding: 4px 12px;">AB-</span>
+      <span class="stat-value" style="font-size: 20px;">{{ AB2.unit }}<span style="font-size: 10px; font-weight: 400; color: var(--text-muted); margin-left: 2px;">ml</span></span>
+    </div>
+    <div class="inv-bar-track" style="margin-top: 12px; height: 6px;">
+      <div class="inv-bar-fill {% if AB2.unit > 200 %}fill-blue{% elif AB2.unit > 0 %}fill-amber{% else %}fill-red{% endif %}" style="width: {% if AB2.unit > 1000 %}100{% else %}{{ AB2.unit|add:"0"|divisibleby:10 }}{% endif %}%;"></div>
+    </div>
+    <div class="stat-sub" style="margin-top: 8px;"><span class="stat-dot" style="background: {% if AB2.unit > 200 %}var(--green){% elif AB2.unit > 0 %}var(--amber){% else %}var(--red){% endif %};"></span> {% if AB2.unit > 200 %}Healthy{% elif AB2.unit > 0 %}Low{% else %}Critical{% endif %}</div>
+  </div>
+</div>
+
+<!-- Update Stock Form -->
+<div class="s-card" style="max-width: 500px;">
+  <div class="s-card-title">Update Blood Stock</div>
+  <div class="s-card-sub" style="margin-bottom: 16px;">Set the unit count for a blood group</div>
+
+  <form method="POST">
+    {% csrf_token %}
+    <div style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end;">
+      <div class="form-group" style="margin-bottom: 0;">
+        <label class="form-label">Blood Group</label>
+        <select name="bloodgroup" class="form-select" required>
+          <option disabled selected>Choose group</option>
+          <option>O+</option><option>O-</option>
+          <option>A+</option><option>A-</option>
+          <option>B+</option><option>B-</option>
+          <option>AB+</option><option>AB-</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom: 0;">
+        <label class="form-label">Unit (ml)</label>
+        <input type="number" name="unit" class="form-input" placeholder="0" required>
+      </div>
+      <button type="submit" class="btn-s btn-primary" style="height: 36px;">Update</button>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

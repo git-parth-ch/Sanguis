@@ -1,0 +1,162 @@
+{% extends 'blood/adminbase.html' %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+
+<!-- Stat Cards -->
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-label">Total Donors</div>
+    <div class="stat-value blue">{{ totaldonors }}</div>
+    <div class="stat-sub"><span class="stat-dot" style="background:var(--green);"></span> Registered</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Total Blood Units (ml)</div>
+    <div class="stat-value">{{ totalbloodunit|default:"0" }}</div>
+    <div class="stat-sub"><span class="stat-dot" style="background:var(--blue);"></span> In stock</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Pending Requests</div>
+    <div class="stat-value amber">{{ totalrequest }}</div>
+    <div class="stat-sub"><span class="stat-dot" style="background:var(--amber);"></span> Awaiting review</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Approved Requests</div>
+    <div class="stat-value green">{{ totalapprovedrequest }}</div>
+    <div class="stat-sub"><span class="stat-dot" style="background:var(--green);"></span> Fulfilled</div>
+  </div>
+</div>
+
+<!-- Blood Group Inventory + Info -->
+<div class="grid-2">
+
+  <!-- Blood Group Inventory -->
+  <div class="s-card">
+    <div class="s-card-title">Blood Group Inventory</div>
+    <div class="s-card-sub" style="margin-bottom: 16px;">Current stock levels by group</div>
+
+    <div class="inv-row">
+      <div class="inv-label"><span class="blood-tag" data-group="A+">A+</span></div>
+      <div class="inv-bar-track"><div class="inv-bar-fill {% if A1.unit > 200 %}fill-blue{% elif A1.unit > 0 %}fill-amber{% else %}fill-red{% endif %}" style="width: {% widthratio A1.unit 1000 100 %}%;"></div></div>
+      <div class="inv-count">{{ A1.unit }} ml</div>
+    </div>
+    <div class="inv-row">
+      <div class="inv-label"><span class="blood-tag" data-group="A-">A-</span></div>
+      <div class="inv-bar-track"><div class="inv-bar-fill {% if A2.unit > 200 %}fill-blue{% elif A2.unit > 0 %}fill-amber{% else %}fill-red{% endif %}" style="width: {% if A2.unit > 1000 %}100{% else %}{{ A2.unit|add:"0"|divisibleby:10 }}{% endif %}%;"></div></div>
+      <div class="inv-count">{{ A2.unit }} ml</div>
+    </div>
+    <div class="inv-row">
+      <div class="inv-label"><span class="blood-tag" data-group="B+">B+</span></div>
+      <div class="inv-bar-track"><div class="inv-bar-fill {% if B1.unit > 200 %}fill-blue{% elif B1.unit > 0 %}fill-amber{% else %}fill-red{% endif %}" style="width: {% if B1.unit > 1000 %}100{% else %}{{ B1.unit|add:"0"|divisibleby:10 }}{% endif %}%;"></div></div>
+      <div class="inv-count">{{ B1.unit }} ml</div>
+    </div>
+    <div class="inv-row">
+      <div class="inv-label"><span class="blood-tag" data-group="B-">B-</span></div>
+      <div class="inv-bar-track"><div class="inv-bar-fill {% if B2.unit > 200 %}fill-blue{% elif B2.unit > 0 %}fill-amber{% else %}fill-red{% endif %}" style="width: {% if B2.unit > 1000 %}100{% else %}{{ B2.unit|add:"0"|divisibleby:10 }}{% endif %}%;"></div></div>
+      <div class="inv-count">{{ B2.unit }} ml</div>
+    </div>
+    <div class="inv-row">
+      <div class="inv-label"><span class="blood-tag" data-group="O+">O+</span></div>
+      <div class="inv-bar-track"><div class="inv-bar-fill {% if O1.unit > 200 %}fill-blue{% elif O1.unit > 0 %}fill-amber{% else %}fill-red{% endif %}" style="width: {% if O1.unit > 1000 %}100{% else %}{{ O1.unit|add:"0"|divisibleby:10 }}{% endif %}%;"></div></div>
+      <div class="inv-count">{{ O1.unit }} ml</div>
+    </div>
+    <div class="inv-row">
+      <div class="inv-label"><span class="blood-tag" data-group="O-">O-</span></div>
+      <div class="inv-bar-track"><div class="inv-bar-fill {% if O2.unit > 200 %}fill-blue{% elif O2.unit > 0 %}fill-amber{% else %}fill-red{% endif %}" style="width: {% if O2.unit > 1000 %}100{% else %}{{ O2.unit|add:"0"|divisibleby:10 }}{% endif %}%;"></div></div>
+      <div class="inv-count">{{ O2.unit }} ml</div>
+    </div>
+    <div class="inv-row">
+      <div class="inv-label"><span class="blood-tag" data-group="AB+">AB+</span></div>
+      <div class="inv-bar-track"><div class="inv-bar-fill {% if AB1.unit > 200 %}fill-blue{% elif AB1.unit > 0 %}fill-amber{% else %}fill-red{% endif %}" style="width: {% if AB1.unit > 1000 %}100{% else %}{{ AB1.unit|add:"0"|divisibleby:10 }}{% endif %}%;"></div></div>
+      <div class="inv-count">{{ AB1.unit }} ml</div>
+    </div>
+    <div class="inv-row">
+      <div class="inv-label"><span class="blood-tag" data-group="AB-">AB-</span></div>
+      <div class="inv-bar-track"><div class="inv-bar-fill {% if AB2.unit > 200 %}fill-blue{% elif AB2.unit > 0 %}fill-amber{% else %}fill-red{% endif %}" style="width: {% if AB2.unit > 1000 %}100{% else %}{{ AB2.unit|add:"0"|divisibleby:10 }}{% endif %}%;"></div></div>
+      <div class="inv-count">{{ AB2.unit }} ml</div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="s-card">
+    <div class="s-card-title">Quick Actions</div>
+    <div class="s-card-sub" style="margin-bottom: 16px;">Common administrative tasks</div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <a href="/admin-donor" class="btn-s btn-secondary" style="justify-content: flex-start;">
+        <span class="nav-dot dot-green"></span> View all donors
+      </a>
+      <a href="/admin-patient" class="btn-s btn-secondary" style="justify-content: flex-start;">
+        <span class="nav-dot dot-teal"></span> View all patients
+      </a>
+      <a href="/admin-request" class="btn-s btn-secondary" style="justify-content: flex-start;">
+        <span class="nav-dot dot-amber"></span> Pending blood requests
+      </a>
+      <a href="/admin-donation" class="btn-s btn-secondary" style="justify-content: flex-start;">
+        <span class="nav-dot dot-green"></span> Review donations
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- New: Analytics & Emergency SOS -->
+<div class="grid-2" style="margin-top: 24px;">
+  <!-- Analytics Chart -->
+  <div class="s-card">
+    <div class="s-card-title">Stock Analytics</div>
+    <div style="height: 250px;"><canvas id="stockChart"></canvas></div>
+  </div>
+
+  <!-- Emergency SOS -->
+  <div class="s-card" style="border: 1px solid var(--red-subtle); background: var(--bg-page);">
+    <div class="s-card-title" style="color: var(--red);">Emergency SOS Broadcast</div>
+    <div class="s-card-sub" style="margin-bottom: 16px;">Send urgent alerts to donors</div>
+    
+    <div style="background: var(--bg-surface); padding: 16px; border-radius: 8px; border: 1px dashed var(--border-default);">
+      <p style="font-size: 13px; margin-bottom: 12px; color: var(--text-secondary);">Currently, <strong>O-</strong> and <strong>B-</strong> stock levels are low.</p>
+      <button class="btn-s btn-primary" style="background: var(--red); width: 100%;" onclick="alert('Emergency SOS Broadcasted to all O- and B- Donors!')">
+        <i class="fas fa-bullhorn"></i> Broadcast Emergency SOS
+      </button>
+    </div>
+    
+    <div style="margin-top: 20px;">
+       <div class="s-card-title" style="font-size: 14px;">Recent Alerts</div>
+       <div style="font-size: 12px; color: var(--text-muted); margin-top: 8px;">
+          <div style="display: flex; justify-content: space-between; padding: 4px 0;">
+            <span>O- Shortage Alert</span>
+            <span>2 hours ago</span>
+          </div>
+       </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    fetch('/chart-data')
+        .then(response => response.json())
+        .then(data => {
+            // Stock Chart
+            new Chart(document.getElementById('stockChart'), {
+                type: 'bar',
+                data: {
+                    labels: data.stock.labels,
+                    datasets: [{
+                        label: 'Units (ml)',
+                        data: data.stock.values,
+                        backgroundColor: '#2563eb',
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true, grid: { color: '#f1f5f9' } } }
+                }
+            });
+        });
+});
+</script>
+
+
+{% endblock %}

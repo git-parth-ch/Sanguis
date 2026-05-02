@@ -1,0 +1,56 @@
+{% extends 'blood/adminbase.html' %}
+{% load static %}
+{% block page_title %}Patients{% endblock %}
+{% block topbar_actions %}
+<a href="{% url 'admin-add-patient' %}" class="btn-s btn-primary">
+  <i class="fas fa-plus"></i> Add Patient
+</a>
+{% endblock %}
+{% block content %}
+
+<div class="table-container">
+  <div class="table-header">
+    <div class="table-title">All Patients</div>
+    <div style="font-size: 11px; color: var(--text-muted);">{{ patients|length }} total</div>
+  </div>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Blood Group</th>
+        <th>Disease</th>
+        <th>Doctor</th>
+        <th>Mobile</th>
+        <th style="text-align: right;">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in patients %}
+      <tr>
+        <td class="col-name">{{ t.get_name }}</td>
+        <td><span class="blood-tag" data-group="{{ t.bloodgroup }}">{{ t.bloodgroup }}</span></td>
+        <td>{{ t.disease }}</td>
+        <td>{{ t.doctorname }}</td>
+        <td>{{ t.mobile }}</td>
+        <td style="text-align: right;">
+          <a href="{% url 'update-patient' t.id %}" class="btn-s btn-secondary" style="font-size: 11px; padding: 4px 10px;">Edit</a>
+          <a href="{% url 'delete-patient' t.id %}" class="btn-s btn-danger" style="font-size: 11px; padding: 4px 10px;">Delete</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6">
+        <div class="empty-state">
+          <div class="empty-state-icon"><i class="fas fa-user-injured"></i></div>
+          <div class="empty-state-title">No patients registered</div>
+          <div class="empty-state-sub">Patients will appear here once they register.</div>
+        </div>
+      </td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div class="table-footer">
+    <span>Showing {{ patients|length }} patients</span>
+  </div>
+</div>
+
+{% endblock %}

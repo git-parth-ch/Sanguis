@@ -1,0 +1,54 @@
+{% extends 'donor/donorbase.html' %}
+{% load widget_tweaks %}
+{% block page_title %}Donation History{% endblock %}
+{% block content %}
+
+<div class="table-container">
+  <div class="table-header">
+    <div class="table-title">Your Donation History</div>
+    <div style="font-size: 11px; color: var(--text-muted);">{{ donations|length }} records</div>
+  </div>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Blood Group</th>
+        <th>Disease</th>
+        <th>Age</th>
+        <th>Unit (ml)</th>
+        <th>Date</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in donations %}
+      <tr>
+        <td><span class="blood-tag" data-group="{{ t.bloodgroup }}">{{ t.bloodgroup }}</span></td>
+        <td>{{ t.disease }}</td>
+        <td>{{ t.age }}</td>
+        <td>{{ t.unit }}</td>
+        <td style="color: var(--text-secondary);">{{ t.date }}</td>
+        <td>
+          {% if t.status == 'Approved' %}
+            <span class="status-pill pill-green">Approved</span>
+          {% elif t.status == 'Rejected' %}
+            <span class="status-pill pill-red">Rejected</span>
+          {% else %}
+            <span class="status-pill pill-amber">Pending</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6">
+        <div class="empty-state">
+          <div class="empty-state-icon"><i class="fas fa-tint"></i></div>
+          <div class="empty-state-title">No donations yet</div>
+          <div class="empty-state-sub">Your donation records will appear here.</div>
+          <a href="/donor/donate-blood" class="btn-s btn-primary">Donate Blood</a>
+        </div>
+      </td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

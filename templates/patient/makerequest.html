@@ -1,0 +1,49 @@
+{% extends 'patient/patientbase.html' %}
+{% load widget_tweaks %}
+{% block page_title %}Make Blood Request{% endblock %}
+{% block content %}
+
+<div class="s-card" style="max-width: 520px;">
+  <div class="s-card-title">Request Blood</div>
+  <div class="s-card-sub" style="margin-bottom: 20px;">Submit a request for blood units</div>
+
+  <form method="POST" autocomplete="off" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <div class="form-group">
+      <label class="form-label">Patient Name</label>
+      {% render_field request_form.patient_name class="form-input" placeholder="Full name" required="true" %}
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+      <div class="form-group">
+        <label class="form-label">Patient Age</label>
+        {% render_field request_form.patient_age class="form-input" placeholder="Age" required="true" %}
+      </div>
+      <div class="form-group">
+        <label class="form-label">Blood Group</label>
+        <select name="bloodgroup" class="form-select" required>
+          <option disabled selected>Select group</option>
+          <option>O+</option><option>O-</option>
+          <option>A+</option><option>A-</option>
+          <option>B+</option><option>B-</option>
+          <option>AB+</option><option>AB-</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Reason</label>
+      {% render_field request_form.reason class="form-input" placeholder="Reason for request" required="true" %}
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Unit (ml)</label>
+      {% render_field request_form.unit class="form-input" placeholder="Amount needed" required="true" %}
+    </div>
+
+    <button class="btn-s btn-primary btn-full" type="submit" style="margin-top: 8px;">Submit Request</button>
+  </form>
+</div>
+
+{% endblock %}

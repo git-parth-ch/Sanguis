@@ -1,0 +1,37 @@
+{% extends 'donor/donorbase.html' %}
+{% block page_title %}My Certificates{% endblock %}
+{% block content %}
+<div class="s-card">
+    <div class="s-card-title">Donation Achievements</div>
+    <div class="s-card-sub" style="margin-bottom: 24px;">Recognizing your life-saving contributions</div>
+
+    {% if certificates %}
+    <div class="grid-2">
+        {% for cert in certificates %}
+        <div class="s-card" style="border: 2px solid var(--gold-subtle, #fef3c7); background: var(--bg-surface);">
+            <div style="text-align: center; padding: 20px;">
+                <i class="fas fa-certificate" style="font-size: 40px; color: var(--amber); margin-bottom: 12px;"></i>
+                <div style="font-weight: 600; font-size: 16px;">Certificate of Appreciation</div>
+                <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">ID: {{ cert.certificate_id }}</div>
+                
+                <div style="margin: 20px 0; padding: 12px; border-top: 1px solid var(--border-default); border-bottom: 1px solid var(--border-default);">
+                    <div style="font-size: 14px;">Donated <strong>{{ cert.donation.unit }}ml {{ cert.donation.bloodgroup }}</strong></div>
+                    <div style="font-size: 12px; color: var(--text-secondary);">on {{ cert.donation.date }}</div>
+                </div>
+                
+                <button class="btn-s btn-secondary" onclick="window.print()">
+                    <i class="fas fa-download"></i> Download PDF
+                </button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div style="text-align: center; padding: 40px; color: var(--text-muted);">
+        <i class="fas fa-award" style="font-size: 48px; opacity: 0.2; margin-bottom: 16px;"></i>
+        <p>No certificates available yet. Your certificates will appear here after your donations are approved.</p>
+        <a href="/donor/donate-blood" class="btn-s btn-primary" style="margin-top: 16px;">Donate Now</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

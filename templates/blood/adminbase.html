@@ -1,0 +1,125 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Admin{% endblock %} — Sanguis</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.css">
+  <link rel="stylesheet" href="{% static 'css/sanguis.css' %}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-title">Sanguis</div>
+      <div class="logo-sub">Sanguis Blood Bank</div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Overview</div>
+      <ul class="sidebar-nav">
+        <li><a href="/" class="{% if request.resolver_match.url_name == '' %}active{% endif %}">
+          <span class="nav-dot dot-blue"></span><span>Home</span></a></li>
+        <li><a href="/admin-dashboard" class="{% if request.resolver_match.url_name == 'admin-dashboard' %}active{% endif %}">
+          <span class="nav-dot dot-blue"></span><span>Dashboard</span></a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Inventory</div>
+      <ul class="sidebar-nav">
+        <li><a href="/admin-blood" class="{% if request.resolver_match.url_name == 'admin-blood' %}active{% endif %}">
+          <span class="nav-dot dot-red"></span><span>Blood Stock</span></a></li>
+        <li><a href="/admin-donation" class="{% if request.resolver_match.url_name == 'admin-donation' %}active{% endif %}">
+          <span class="nav-dot dot-green"></span><span>Donations</span></a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Clinical</div>
+      <ul class="sidebar-nav">
+        <li><a href="/admin-request" class="{% if request.resolver_match.url_name == 'admin-request' %}active{% endif %}">
+          <span class="nav-dot dot-amber"></span><span>Blood Requests</span></a></li>
+        <li><a href="/admin-request-history" class="{% if request.resolver_match.url_name == 'admin-request-history' %}active{% endif %}">
+          <span class="nav-dot dot-slate"></span><span>Request History</span></a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Admin</div>
+      <ul class="sidebar-nav">
+        <li><a href="/admin-donor" class="{% if request.resolver_match.url_name == 'admin-donor' %}active{% endif %}">
+          <span class="nav-dot dot-green"></span><span>Donors</span></a></li>
+        <li><a href="/admin-patient" class="{% if request.resolver_match.url_name == 'admin-patient' %}active{% endif %}">
+          <span class="nav-dot dot-teal"></span><span>Patients</span></a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">System</div>
+      <ul class="sidebar-nav">
+        <li><a href="/admin-audit-logs" class="{% if request.resolver_match.url_name == 'admin-audit-logs' %}active{% endif %}">
+          <span class="nav-dot dot-slate"></span><span>Audit Logs</span></a></li>
+        <li><a href="/admin-appointments" class="{% if request.resolver_match.url_name == 'admin-appointments' %}active{% endif %}">
+          <span class="nav-dot dot-slate"></span><span>Appointments</span></a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-avatar">
+        {% if request.user.first_name %}{{ request.user.first_name|first }}{% else %}A{% endif %}
+      </div>
+      <div>
+        <div class="sidebar-user-name">{{ request.user.get_full_name|default:"Admin" }}</div>
+        <div class="sidebar-user-role">Manager</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <main class="main-area">
+    <header class="topbar">
+      <div class="topbar-title">{% block page_title %}Dashboard{% endblock %}</div>
+      <div class="topbar-actions">
+        <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">
+          <i class="fas fa-moon"></i>
+        </button>
+        {% block topbar_actions %}
+        <a href="/export-report" class="btn-s btn-secondary">
+          <i class="fas fa-file-export"></i> Export Report
+        </a>
+        {% endblock %}
+        <a href="/logout" class="btn-s btn-secondary">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+      </div>
+    </header>
+
+    {% block alert %}{% endblock %}
+
+    <div class="page-content">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+</div>
+
+<script>
+function toggleTheme() {
+  const html = document.documentElement;
+  const current = html.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('sanguis-theme', next);
+}
+// Restore saved theme
+(function() {
+  const saved = localStorage.getItem('sanguis-theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+})();
+</script>
+</body>
+</html>

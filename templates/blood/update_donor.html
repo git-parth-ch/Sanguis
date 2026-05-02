@@ -1,0 +1,67 @@
+{% extends 'blood/adminbase.html' %}
+{% load widget_tweaks %}
+{% block page_title %}Update Donor{% endblock %}
+{% block content %}
+
+<div class="s-card" style="max-width: 520px;">
+  <div class="s-card-title">Update Donor</div>
+  <div class="s-card-sub" style="margin-bottom: 20px;">Edit donor account and profile details</div>
+
+  <form method="POST" autocomplete="off" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+      <div class="form-group">
+        <label class="form-label">First Name</label>
+        {% render_field userForm.first_name class="form-input" %}
+      </div>
+      <div class="form-group">
+        <label class="form-label">Last Name</label>
+        {% render_field userForm.last_name class="form-input" %}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Username</label>
+      {% render_field userForm.username class="form-input" %}
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      {% render_field userForm.password class="form-input" %}
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Blood Group</label>
+      <select name="bloodgroup" class="form-select">
+        <option disabled selected>Select group</option>
+        <option>O+</option><option>O-</option>
+        <option>A+</option><option>A-</option>
+        <option>B+</option><option>B-</option>
+        <option>AB+</option><option>AB-</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Address</label>
+      {% render_field donorForm.address class="form-input" %}
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Mobile</label>
+      {% render_field donorForm.mobile class="form-input" %}
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Profile Picture</label>
+      {% render_field donorForm.profile_pic class="form-input" %}
+    </div>
+
+    <div style="display: flex; gap: 8px; margin-top: 8px;">
+      <button class="btn-s btn-primary btn-full" type="submit">Save Changes</button>
+      <a href="/admin-donor" class="btn-s btn-secondary btn-full" style="text-align: center;">Cancel</a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

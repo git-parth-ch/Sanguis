@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logged Out — Sanguis</title>
+  <link rel="stylesheet" href="{% static 'css/sanguis.css' %}">
+</head>
+<body>
+<div class="login-page">
+  <div class="login-card" style="text-align: center;">
+    <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--green-bg); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+      <i class="fas fa-check" style="color: var(--green); font-size: 20px;"></i>
+    </div>
+    <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 8px;">You've been logged out</h3>
+    <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 24px;">Your session has been securely ended.</p>
+    <a href="/" class="btn-s btn-primary btn-full">Back to Home</a>
+  </div>
+</div>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.css">
+<script>
+(function() {
+  const saved = localStorage.getItem('sanguis-theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+})();
+</script>
+</body>
+</html>

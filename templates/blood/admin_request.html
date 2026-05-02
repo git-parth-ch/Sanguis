@@ -1,0 +1,63 @@
+{% extends 'blood/adminbase.html' %}
+{% load static %}
+{% block page_title %}Blood Requests{% endblock %}
+{% block content %}
+
+{% if message %}
+<div class="alert-banner alert-error" style="margin-bottom: 16px; border-radius: 10px;">
+  <i class="fas fa-exclamation-triangle"></i> {{ message }}
+</div>
+{% endif %}
+
+{% if requests %}
+<div class="table-container">
+  <div class="table-header">
+    <div class="table-title">Pending Blood Requests</div>
+    <div><span class="status-pill pill-amber">{{ requests|length }} pending</span></div>
+  </div>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Patient Name</th>
+        <th>Age</th>
+        <th>Reason</th>
+        <th>Blood Group</th>
+        <th>Unit (ml)</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th style="text-align: right;">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in requests %}
+      <tr>
+        <td class="col-name">{{ t.patient_name }}</td>
+        <td>{{ t.patient_age }}</td>
+        <td>{{ t.reason }}</td>
+        <td><span class="blood-tag" data-group="{{ t.bloodgroup }}">{{ t.bloodgroup }}</span></td>
+        <td>{{ t.unit }}</td>
+        <td style="color: var(--text-secondary);">{{ t.date }}</td>
+        <td><span class="status-pill pill-amber">{{ t.status }}</span></td>
+        <td style="text-align: right;">
+          <a href="{% url 'update-approve-status' t.id %}" class="btn-s btn-primary" style="font-size: 11px; padding: 4px 10px;">Approve</a>
+          <a href="{% url 'update-reject-status' t.id %}" class="btn-s btn-danger" style="font-size: 11px; padding: 4px 10px;">Reject</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div class="table-footer">
+    <span>Showing {{ requests|length }} pending requests</span>
+  </div>
+</div>
+{% else %}
+<div class="s-card">
+  <div class="empty-state">
+    <div class="empty-state-icon"><i class="fas fa-check-circle" style="color: var(--green);"></i></div>
+    <div class="empty-state-title">All clear</div>
+    <div class="empty-state-sub">No pending blood requests at this time.</div>
+  </div>
+</div>
+{% endif %}
+
+{% endblock %}

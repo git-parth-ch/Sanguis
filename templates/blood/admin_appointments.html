@@ -1,0 +1,72 @@
+{% extends 'blood/adminbase.html' %}
+{% block page_title %}Donor Appointments{% endblock %}
+{% block content %}
+<div class="table-container">
+  <div class="table-header">
+    <div class="table-title">Donation Schedule</div>
+    <div style="font-size: 11px; color: var(--text-muted);">{{ appointments|length }} upcoming/recent slots</div>
+  </div>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Donor</th>
+        <th>Group</th>
+        <th>Date & Time</th>
+        <th>Status</th>
+        <th style="text-align: right;">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for app in appointments %}
+      <tr>
+        <td>
+          <div class="col-name">{{ app.donor.get_name }}</div>
+          <div style="font-size: 11px; color: var(--text-muted);">{{ app.donor.mobile }}</div>
+        </td>
+        <td><span class="blood-tag" data-group="{{ app.donor.bloodgroup }}">{{ app.donor.bloodgroup }}</span></td>
+        <td>
+          <div style="font-weight: 500;">{{ app.appointment_date|date:"D, M d" }}</div>
+          <div style="font-size: 11px; color: var(--text-muted);">{{ app.appointment_time }}</div>
+        </td>
+        <td>
+          {% if app.status == 'Scheduled' %}
+            <span class="status-pill pill-blue">Scheduled</span>
+          {% elif app.status == 'Completed' %}
+            <span class="status-pill pill-green">Completed</span>
+          {% else %}
+            <span class="status-pill pill-slate">Cancelled</span>
+          {% endif %}
+        </td>
+        <td style="text-align: right;">
+          {% if app.status == 'Scheduled' %}
+            <div style="display: flex; gap: 8px; justify-content: flex-end;">
+              <a href="{% url 'update-appointment-status' app.id 'Completed' %}" class="btn-s btn-secondary" style="color: var(--green); border-color: var(--green-bg);">
+                <i class="fas fa-check"></i>
+              </a>
+              <a href="{% url 'update-appointment-status' app.id 'Cancelled' %}" class="btn-s btn-secondary" style="color: var(--red); border-color: var(--red-bg);">
+                <i class="fas fa-times"></i>
+              </a>
+            </div>
+          {% else %}
+            <span style="font-size: 11px; color: var(--text-muted);">Finalized</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="5">
+          <div class="empty-state">
+            <div class="empty-state-icon"><i class="far fa-calendar-alt"></i></div>
+            <div class="empty-state-title">No appointments</div>
+            <div class="empty-state-sub">New bookings from the donor portal will appear here.</div>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div class="table-footer">
+    <span>Manage time slots and visit approvals</span>
+  </div>
+</div>
+{% endblock %}

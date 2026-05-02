@@ -1,0 +1,80 @@
+{% extends 'blood/adminbase.html' %}
+{% load widget_tweaks %}
+{% block page_title %}Register New Patient{% endblock %}
+{% block content %}
+<div class="s-card" style="max-width: 600px; margin: 0 auto;">
+  <div class="s-card-title">Manual Patient Registration</div>
+  <div class="s-card-sub" style="margin-bottom: 24px;">Create a new patient record for hospital management</div>
+
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+      <div class="form-group">
+        <label class="form-label">First Name</label>
+        {% render_field userForm.first_name class="form-input" placeholder="First Name" %}
+      </div>
+      <div class="form-group">
+        <label class="form-label">Last Name</label>
+        {% render_field userForm.last_name class="form-input" placeholder="Last Name" %}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Username</label>
+      {% render_field userForm.username class="form-input" placeholder="Desired Username" %}
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      {% render_field userForm.password class="form-input" type="password" placeholder="Temporary Password" %}
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label class="form-label">Age</label>
+        {% render_field patientForm.age class="form-input" type="number" placeholder="Patient Age" %}
+      </div>
+      <div class="form-group">
+        <label class="form-label">Blood Group</label>
+        {% render_field patientForm.bloodgroup class="form-select" %}
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label class="form-label">Disease</label>
+        {% render_field patientForm.disease class="form-input" placeholder="Condition" %}
+      </div>
+      <div class="form-group">
+        <label class="form-label">Doctor Name</label>
+        {% render_field patientForm.doctorname class="form-input" placeholder="Assigned Doctor" %}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Mobile</label>
+      {% render_field patientForm.mobile class="form-input" placeholder="Contact Number" %}
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Address</label>
+      {% render_field patientForm.address class="form-input" placeholder="Home Address" %}
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Profile Picture (Optional)</label>
+      {% render_field patientForm.profile_pic class="form-input" %}
+    </div>
+
+    <div style="margin-top: 24px; display: flex; gap: 12px;">
+      <button type="submit" class="btn-s btn-primary" style="flex: 1; padding: 12px;">
+        Register Patient
+      </button>
+      <a href="{% url 'admin-patient' %}" class="btn-s btn-secondary" style="flex: 1; padding: 12px;">
+        Cancel
+      </a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends 'blood/adminbase.html' %}
+{% load static %}
+{% block page_title %}Donors{% endblock %}
+{% block topbar_actions %}
+<a href="{% url 'admin-add-donor' %}" class="btn-s btn-primary">
+  <i class="fas fa-plus"></i> Add Donor
+</a>
+{% endblock %}
+{% block content %}
+
+<div class="table-container">
+  <div class="table-header">
+    <div class="table-title">All Donors</div>
+    <div style="font-size: 11px; color: var(--text-muted);">{{ donors|length }} total</div>
+  </div>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Blood Group</th>
+        <th>Address</th>
+        <th>Mobile</th>
+        <th style="text-align: right;">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in donors %}
+      <tr>
+        <td class="col-name">{{ t.get_name }}</td>
+        <td><span class="blood-tag" data-group="{{ t.bloodgroup }}">{{ t.bloodgroup }}</span></td>
+        <td>{{ t.address }}</td>
+        <td>{{ t.mobile }}</td>
+        <td style="text-align: right;">
+          <a href="{% url 'update-donor' t.id %}" class="btn-s btn-secondary" style="font-size: 11px; padding: 4px 10px;">Edit</a>
+          <a href="{% url 'delete-donor' t.id %}" class="btn-s btn-danger" style="font-size: 11px; padding: 4px 10px;">Delete</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">
+        <div class="empty-state">
+          <div class="empty-state-icon"><i class="fas fa-users"></i></div>
+          <div class="empty-state-title">No donors registered</div>
+          <div class="empty-state-sub">Donors will appear here once they register.</div>
+        </div>
+      </td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div class="table-footer">
+    <span>Showing {{ donors|length }} donors</span>
+  </div>
+</div>
+
+{% endblock %}
