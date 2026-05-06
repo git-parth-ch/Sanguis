@@ -2,103 +2,110 @@
 {% load widget_tweaks %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Patient Registration — Sanguis</title>
   <link rel="stylesheet" href="{% static 'css/sanguis.css' %}">
 </head>
+
 <body>
-<div class="login-page" style="padding: 40px 20px;">
-  <div class="login-card" style="width: 460px;">
-    <div class="login-logo">
-      <div class="login-logo-title">Sanguis</div>
-    </div>
-    <div class="login-logo-sub">Patient Registration</div>
-    <div class="login-divider"></div>
+  <div class="login-page" style="padding: 40px 20px;">
+    <div class="login-card" style="width: 460px;">
+      <div class="login-logo">
+        <div class="login-logo-title">Sanguis</div>
+      </div>
+      <div class="login-logo-sub">Patient Registration</div>
+      <div class="login-divider"></div>
 
-    <form method="POST" autocomplete="off" enctype="multipart/form-data">
-      {% csrf_token %}
+      <form method="POST" autocomplete="off" enctype="multipart/form-data">
+        {% csrf_token %}
 
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-        <div class="form-group">
-          <label class="form-label">First Name</label>
-          {% render_field userForm.first_name class="form-input" placeholder="First name" required="true" %}
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            {% render_field userForm.first_name class="form-input" placeholder="First name" required="true" %}
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            {% render_field userForm.last_name class="form-input" placeholder="Last name" required="true" %}
+          </div>
         </div>
+
         <div class="form-group">
-          <label class="form-label">Last Name</label>
-          {% render_field userForm.last_name class="form-input" placeholder="Last name" required="true" %}
+          <label class="form-label">Username</label>
+          {% render_field userForm.username class="form-input" placeholder="Choose a username" required="true" %}
         </div>
-      </div>
 
-      <div class="form-group">
-        <label class="form-label">Username</label>
-        {% render_field userForm.username class="form-input" placeholder="Choose a username" required="true" %}
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Password</label>
-        {% render_field userForm.password class="form-input" placeholder="Create a password" required="true" %}
-      </div>
-
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
         <div class="form-group">
-          <label class="form-label">Age</label>
-          {% render_field patientForm.age class="form-input" placeholder="Age" required="true" %}
+          <label class="form-label">Password</label>
+          {% render_field userForm.password class="form-input" placeholder="Create a password" required="true" %}
         </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="form-group">
+            <label class="form-label">Age</label>
+            {% render_field patientForm.age class="form-input" placeholder="Age" required="true" %}
+          </div>
+          <div class="form-group">
+            <label class="form-label">Blood Group</label>
+            <select name="bloodgroup" class="form-select" required>
+              <option disabled selected>Select blood group</option>
+              <option>O+</option>
+              <option>O-</option>
+              <option>A+</option>
+              <option>A-</option>
+              <option>B+</option>
+              <option>B-</option>
+              <option>AB+</option>
+              <option>AB-</option>
+            </select>
+          </div>
+        </div>
+
         <div class="form-group">
-          <label class="form-label">Blood Group</label>
-          <select name="bloodgroup" class="form-select" required>
-            <option disabled selected>Select blood group</option>
-            <option>O+</option><option>O-</option>
-            <option>A+</option><option>A-</option>
-            <option>B+</option><option>B-</option>
-            <option>AB+</option><option>AB-</option>
-          </select>
+          <label class="form-label">Disease</label>
+          {% render_field patientForm.disease class="form-input" placeholder="Current condition" required="true" %}
         </div>
+
+        <div class="form-group">
+          <label class="form-label">Doctor Name</label>
+          {% render_field patientForm.doctorname class="form-input" placeholder="Attending doctor" required="true" %}
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Address</label>
+          {% render_field patientForm.address class="form-input" placeholder="Full address" required="true" %}
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Mobile</label>
+          {% render_field patientForm.mobile class="form-input" placeholder="Phone number" required="true" %}
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Profile Picture</label>
+          {% render_field patientForm.profile_pic class="form-input" %}
+        </div>
+
+        <button class="btn-s btn-primary btn-full" type="submit" style="margin-top: 8px;">Register</button>
+      </form>
+
+      <div class="login-footer">
+        Already have an account? <a href="/patient/patientlogin">Sign in</a>
       </div>
-
-      <div class="form-group">
-        <label class="form-label">Disease</label>
-        {% render_field patientForm.disease class="form-input" placeholder="Current condition" required="true" %}
+      <div class="login-footer" style="margin-top: 8px;">
+        <a href="/">&larr; Back to home</a>
       </div>
-
-      <div class="form-group">
-        <label class="form-label">Doctor Name</label>
-        {% render_field patientForm.doctorname class="form-input" placeholder="Attending doctor" required="true" %}
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Address</label>
-        {% render_field patientForm.address class="form-input" placeholder="Full address" required="true" %}
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Mobile</label>
-        {% render_field patientForm.mobile class="form-input" placeholder="Phone number" required="true" %}
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Profile Picture</label>
-        {% render_field patientForm.profile_pic class="form-input" %}
-      </div>
-
-      <button class="btn-s btn-primary btn-full" type="submit" style="margin-top: 8px;">Register</button>
-    </form>
-
-    <div class="login-footer">
-      Already have an account? <a href="/patient/patientlogin">Sign in</a>
-    </div>
-    <div class="login-footer" style="margin-top: 8px;">
-      <a href="/">&larr; Back to home</a>
     </div>
   </div>
-</div>
-<script>
-(function() {
-  const saved = localStorage.getItem('sanguis-theme');
-  if (saved) document.documentElement.setAttribute('data-theme', saved);
-})();
-</script>
+  <script>
+    (function () {
+      const saved = localStorage.getItem('sanguis-theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+    })();
+  </script>
 </body>
+
 </html>
